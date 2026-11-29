@@ -122,10 +122,7 @@
 	# 安装压缩包页面选项的最大数量，调小这个值会显示滚动条（大于4小于9时生效，默认为4）
 	export OF_OPTIONS_LIST_NUM=11
 
-	F=$(find "device" -maxdepth 2 -name "bomb")
-	# 修改启动画面背景色为#000000
-	\cp -fp bootable/recovery/gui/theme/portrait_hdpi/splash.xml "$F"/recovery/root/twres/splash.xml
-	sed -i 's/value="#D34E38"/value="#000000"/g' "$F"/recovery/root/twres/splash.xml
-	sed -i 's/value="#FF8038"/value="#000000"/g' "$F"/recovery/root/twres/splash.xml
+	# TWRP 构建不要覆盖 twres：设备树里放 splash.xml/images 会覆盖生成的主题，
+	# 且版本号/资源与 TWRP 不匹配，表现为进 recovery 黑屏。主题完全用 TWRP 自带的。
 
 	echo -e "\x1b[96mbomb: 当你看到这个消息的时候，所有的OrangeFox Var已经添加完毕！\x1b[m"
